@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CBT Latihan Bab 1–5 · AkiraBenkyou</title>
+<style>
+:root{--krem:#fbf4e6;--kertas:#fffdf8;--tinta:#4a3b34;--redup:#7a675c;--garis:#e6d8c3;--tepi:#5b4840;
+--peach:#ffd9c7;--sage:#d3e8cf;--langit:#cfe4f3;--mentega:#ffe9ad;--aksen:#b5493a;--sec:var(--peach)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--krem);color:var(--tinta);font:16px/1.6 ui-rounded,"Hiragino Maru Gothic ProN","Nunito","Segoe UI",Roboto,"Noto Sans JP",system-ui,sans-serif}
+[lang=ja]{font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;margin:auto;padding:20px 16px 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.2;text-wrap:balance}
+h2{font-size:21px;line-height:1.35}
+.merek{font-weight:800;margin-bottom:16px}
+.kartu{background:var(--kertas);border:2px solid var(--tepi);border-radius:24px;padding:24px;box-shadow:0 5px 0 #ecdcc2}
+.kartu+.kartu{margin-top:18px}
+.tumpuk>*+*{margin-top:16px}
+.maskot{display:block;width:104px;margin:0 auto}
+.tengah{text-align:center}
+.redup{color:var(--redup);font-size:14.5px}
+label.nama{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;font-size:18px;color:inherit;background:#fff;border:2px solid var(--garis);border-radius:14px;padding:13px 14px}
+#kode{text-align:center;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+#kode::placeholder{font-weight:400;color:#8d7b70}
+.galat{color:var(--aksen);font-weight:700;font-size:15px;min-height:24px;margin:6px 0 10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tbl{min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--tepi);background:#fff;font-weight:700}
+.tbl.utama{background:var(--mentega)}
+.tbl:hover:not(:disabled){filter:brightness(.97)}
+.tbl:active:not(:disabled){transform:translateY(2px)}
+.tbl:disabled{opacity:.4;cursor:default}
+.penuh{width:100%}
+:focus-visible{outline:3px solid #3f7ea6;outline-offset:2px}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 0;border-top:1px solid var(--garis)}
+tr:first-child td{border-top:0}
+td:last-child{text-align:right;font-weight:700}
+.atas{position:sticky;top:0;z-index:2;background:var(--krem);padding:10px 0;margin-bottom:8px}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.waktu{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;border:2px solid var(--tepi);border-radius:99px;padding:3px 16px}
+.waktu.mepet{background:var(--peach)}
+.jalur{height:10px;background:#efe3cf;border-radius:99px;overflow:hidden;margin-top:10px}
+.jalur i{display:block;height:100%;background:#8dbb86;border-radius:99px}
+.s0{--sec:var(--peach)}.s1{--sec:var(--sage)}.s2{--sec:var(--langit)}
+.label{display:inline-block;background:var(--sec);border-radius:99px;padding:3px 13px;font-weight:700;font-size:14px}
+.perintah{font-weight:700;margin-top:14px}
+.teks{font-size:clamp(21px,5.6vw,26px);line-height:1.7;white-space:pre-line;margin-top:8px}
+fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
+.opsi{display:flex;align-items:center;gap:13px;min-height:54px;padding:9px 15px;border:2px solid var(--garis);border-radius:16px;background:#fff;cursor:pointer;font-size:18px;overflow-wrap:anywhere}
+.opsi+.opsi{margin-top:10px}
+.opsi:hover{border-color:#b9a48c}
+.opsi input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid #9c877a;border-radius:50%;background:#fff}
+.opsi input:checked{border:7px solid var(--tepi)}
+.opsi:has(input:checked){border-color:var(--tepi);background:var(--sec)}
+.opsi:has(:focus-visible){outline:3px solid #3f7ea6;outline-offset:2px}
+.opsi input:focus{outline:0}
+.pindah{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.peta{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin:7px 0 15px}
+.peta button{height:42px;padding:0;border:2px solid var(--garis);border-radius:11px;background:#fff;font-weight:700;font-size:15px}
+.peta .isi{background:var(--sec);border-color:var(--sec)}
+.peta .kini{border-color:var(--tepi)}
+dialog{border:2px solid var(--tepi);border-radius:22px;background:var(--kertas);color:inherit;padding:24px;width:min(400px,calc(100% - 32px))}
+dialog::backdrop{background:#4a3b3488}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kotak{background:var(--krem);border-radius:18px;padding:16px;text-align:center}
+.kotak b{display:block;font-size:clamp(30px,9vw,44px);line-height:1.25}
+.kotak small{font-size:16px;font-weight:700}
+.seksi+.seksi{margin-top:16px}
+.seksi .jalur{height:14px;margin:5px 0 2px}
+.s0 .jalur i{background:#f0a98c}.s1 .jalur i{background:#8dbb86}.s2 .jalur i{background:#85b4d6}
+.salah .teks{font-size:20px;line-height:1.6}
+.salah>*+*{margin-top:10px}
+@media(max-width:420px){.kartu{padding:19px}.tbl{padding:10px 12px}}
+@media print{.tanpaCetak{display:none}.kartu{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<p class="merek">AkiraBenkyou</p>
+
+<section id="gerbang" class="kartu tumpuk" hidden>
+ <svg class="maskot" viewBox="0 0 120 108" aria-hidden="true"><path d="M60 8c9 0 14 7 19 15l28 50c8 14 1 27-15 27H28C12 100 5 87 13 73l28-50C46 15 51 8 60 8z" fill="#fff" stroke="#5b4840" stroke-width="4"/><path d="M42 72h36v28H42z" fill="#7d9a78" stroke="#5b4840" stroke-width="4"/><circle cx="46" cy="50" r="3.5" fill="#5b4840"/><circle cx="74" cy="50" r="3.5" fill="#5b4840"/><path d="M54 55q6 6 12 0" fill="none" stroke="#5b4840" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="59" r="5" fill="#ffc9b8"/><circle cx="83" cy="59" r="5" fill="#ffc9b8"/></svg>
+ <h1 class="tengah">CBT Latihan Bab 1–5</h1>
+ <p class="tengah">Masukkan kode akses untuk membuka latihan.</p>
+ <form id="fKode" novalidate>
+  <label class="nama" for="kode">Kode akses</label>
+  <input type="text" id="kode" placeholder="AKIRA-XXXX-XXXX" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="galatKode">
+  <p class="galat" id="galatKode" role="alert"></p>
+  <button class="tbl utama penuh">Buka latihan</button>
+ </form>
+ <p class="redup tengah">Satu kode untuk satu kali ujian. Kode terpakai saat ujian dimulai.</p>
+</section>
+
+<section id="awal" class="kartu tumpuk" hidden>
+ <h1>CBT Latihan Bab 1–5</h1>
+ <p>Bahasa Jepang pemula N5. Semua kata Jepang ditulis dengan hiragana.</p>
+ <table><tbody id="ringkas"></tbody></table>
+ <form id="fMulai" novalidate>
+  <label class="nama" for="nama">Nama peserta</label>
+  <input type="text" id="nama" maxlength="50" autocomplete="name" aria-describedby="galatNama">
+  <p class="galat" id="galatNama" role="alert"></p>
+  <button class="tbl utama penuh">Mulai ujian</button>
+ </form>
+ <p class="redup">Waktu 45 menit langsung berjalan dan tetap berjalan bila halaman ditutup. Jawaban tersimpan di peramban ini.</p>
+</section>
+
+<section id="ujian" hidden>
+ <div class="atas">
+  <div class="baris"><b id="nomor"></b><span class="waktu" id="waktu" role="timer" aria-label="Sisa waktu"></span></div>
+  <div class="jalur"><i id="maju"></i></div>
+ </div>
+ <div class="kartu" id="lembar"></div>
+ <div class="pindah"><button class="tbl" id="mundur">Sebelumnya</button><button class="tbl utama" id="lanjut">Berikutnya</button></div>
+ <div class="kartu">
+  <div class="baris" style="margin-bottom:14px"><h2>Daftar soal</h2><span class="redup" id="terisi"></span></div>
+  <div id="peta"></div>
+  <button class="tbl penuh" id="selesai">Selesai ujian</button>
+ </div>
+</section>
+
+<section id="hasil" hidden></section>
+</main>
+
+<dialog id="tanya" aria-labelledby="tanyaJudul"><div class="tumpuk">
+ <h2 id="tanyaJudul">Kumpulkan jawaban?</h2><p id="tanyaIsi"></p>
+ <div class="duo"><button class="tbl" id="batal">Kembali</button><button class="tbl utama" id="ya">Kumpulkan</button></div>
+</div></dialog>
+
+<script type="application/json" id="soal">
+[
+ {
+  "no": 1,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa arti kata ini?\nかいしゃいん",
+  "opsi": [
+   "dokter",
+   "karyawan perusahaan",
+   "guru",
+   "pegawai bank"
+  ],
+  "kunci": 1,
+  "pembahasan": "Kosakata profesi Bab 1. Bagian いん di akhir kata menandai anggota atau orang yang bekerja di suatu tempat. Kenali dulu nama tempat pada bagian depannya, lalu gabungkan maknanya."
+ },
+ {
+  "no": 2,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa arti kata ini?\nいしゃ",
+  "opsi": [
+   "dokter",
+   "guru",
+   "mahasiswa",
+   "insinyur"
+  ],
+  "kunci": 0,
+  "pembahasan": "Kosakata profesi Bab 1. Hubungkan kata ini dengan tempat kerjanya, yaitu びょういん. Menghafal profesi berpasangan dengan tempat kerja membuatnya lebih mudah diingat."
+ },
+ {
+  "no": 3,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa bahasa Jepangnya?\n“payung”",
+  "opsi": [
+   "かばん",
+   "かぎ",
+   "いす",
+   "かさ"
+  ],
+  "kunci": 3,
+  "pembahasan": "Kosakata benda Bab 2. Beberapa nama benda pendek berawalan huruf yang sama, jadi bedakan dari huruf keduanya. Bayangkan bendanya setiap kali mengucapkan katanya."
+ },
+ {
+  "no": 4,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa arti kata ini?\nしんぶん",
+  "opsi": [
+   "majalah",
+   "buku catatan",
+   "koran",
+   "kamus"
+  ],
+  "kunci": 2,
+  "pembahasan": "Kosakata benda bacaan Bab 2. Kelompokkan bersama ほん, ざっし, dan じしょ, lalu bedakan dari isinya: mana yang terbit harian, berkala, atau dipakai mencari arti kata."
+ },
+ {
+  "no": 5,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa bahasa Jepangnya?\n“ruang rapat”",
+  "opsi": [
+   "きょうしつ",
+   "じむしょ",
+   "しょくどう",
+   "かいぎしつ"
+  ],
+  "kunci": 3,
+  "pembahasan": "Kosakata tempat Bab 3. Akhiran しつ berarti “ruangan”, dan bagian depannya menjelaskan kegiatan di ruangan itu. Akhiran しょ dan どう menandai jenis tempat lain."
+ },
+ {
+  "no": 6,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa arti kata ini?\nうけつけ",
+  "opsi": [
+   "meja penerima tamu",
+   "tangga",
+   "toilet",
+   "kantin"
+  ],
+  "kunci": 0,
+  "pembahasan": "Kosakata bagian gedung Bab 3. Bayangkan urutan saat masuk ke sebuah kantor: bagian mana yang pertama kali kamu datangi untuk melapor?"
+ },
+ {
+  "no": 7,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa arti kata ini?\nごぜん",
+  "opsi": [
+   "sebelum tengah hari (AM)",
+   "tengah malam",
+   "hari ini",
+   "sesudah tengah hari (PM)"
+  ],
+  "kunci": 0,
+  "pembahasan": "Kosakata waktu Bab 4. Kata ini diletakkan di depan jam untuk membagi hari menjadi dua bagian, dan pasangannya adalah ごご. Latih keduanya dengan membuat jadwal harianmu."
+ },
+ {
+  "no": 8,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa arti kata ini?\nはたらきます",
+  "opsi": [
+   "beristirahat",
+   "bangun tidur",
+   "belajar",
+   "bekerja"
+  ],
+  "kunci": 3,
+  "pembahasan": "Kata kerja dasar Bab 4. Kata ini biasa dipakai dengan rentang jam di かいしゃ atau ぎんこう. Bandingkan dengan やすみます yang maknanya berlawanan."
+ },
+ {
+  "no": 9,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa bahasa Jepangnya?\n“pulang”",
+  "opsi": [
+   "きます",
+   "おきます",
+   "かえります",
+   "いきます"
+  ],
+  "kunci": 2,
+  "pembahasan": "Kata kerja perpindahan Bab 5. Bedakan arahnya: menjauh dari pembicara, mendekat ke pembicara, atau kembali ke tempat asal seperti うち dan くに."
+ },
+ {
+  "no": 10,
+  "seksi": "Arti Kotoba",
+  "soal": "Apa arti kata ini?\nひこうき",
+  "opsi": [
+   "sepeda",
+   "kereta bawah tanah",
+   "kapal laut",
+   "pesawat terbang"
+  ],
+  "kunci": 3,
+  "pembahasan": "Kosakata kendaraan Bab 5. Kelompokkan kendaraan menurut jalurnya: darat, bawah tanah, laut, dan udara. Lalu pasangkan tiap kata dengan gambarnya."
+ },
+ {
+  "no": 11,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca huruf ini?\nぬ",
+  "opsi": [
+   "me",
+   "ne",
+   "nu",
+   "no"
+  ],
+  "kunci": 2,
+  "pembahasan": "Huruf ini sangat mirip dengan め. Perhatikan ujung goresan terakhir: yang satu ditutup lingkaran kecil, yang satu tidak. Lingkaran kecil itu juga muncul pada ね."
+ },
+ {
+  "no": 12,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca kata ini?\nわたし",
+  "opsi": [
+   "netashi",
+   "retashi",
+   "watashi",
+   "watachi"
+  ],
+  "kunci": 2,
+  "pembahasan": "Huruf わ, れ, dan ね memiliki tiang kiri yang sama, sehingga pembedanya adalah ujung goresan kanan. Perhatikan juga bahwa し dan ち berasal dari baris yang berbeda."
+ },
+ {
+  "no": 13,
+  "seksi": "Hiragana",
+  "soal": "Manakah tulisan hiragana yang tepat?\ntsukue",
+  "opsi": [
+   "つくえ",
+   "しくえ",
+   "つけえ",
+   "つくん"
+  ],
+  "kunci": 0,
+  "pembahasan": "Pisahkan romaji menjadi suku kata: tsu – ku – e. Bedakan bentuk つ dan し dari arah lengkungannya, serta え dan ん dari goresan atasnya."
+ },
+ {
+  "no": 14,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca kata ini?\nかぎ",
+  "opsi": [
+   "gaki",
+   "kagi",
+   "gashi",
+   "kaki"
+  ],
+  "kunci": 1,
+  "pembahasan": "Tanda dua garis kecil (dakuten) mengubah bunyi huruf baris か. Periksa huruf demi huruf: huruf mana yang memakai tanda itu dan mana yang tidak."
+ },
+ {
+  "no": 15,
+  "seksi": "Hiragana",
+  "soal": "Manakah tulisan hiragana yang tepat?\ndenwa",
+  "opsi": [
+   "でんわ",
+   "でんね",
+   "べんわ",
+   "てんわ"
+  ],
+  "kunci": 0,
+  "pembahasan": "Dakuten mengubah bunyi t menjadi d, dan bunyi h menjadi b. Tentukan dulu baris huruf asalnya, lalu periksa huruf terakhir karena わ dan ね sering tertukar."
+ },
+ {
+  "no": 16,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca kata ini?\nえんぴつ",
+  "opsi": [
+   "enpishi",
+   "enhitsu",
+   "enbitsu",
+   "enpitsu"
+  ],
+  "kunci": 3,
+  "pembahasan": "Huruf baris は punya tiga kemungkinan bunyi: tanpa tanda, dengan dua garis (dakuten), dan dengan lingkaran kecil (handakuten). Lihat tanda mana yang dipakai. Bedakan juga つ dan し."
+ },
+ {
+  "no": 17,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca kata ini?\nじしょ",
+  "opsi": [
+   "jishu",
+   "jisho",
+   "jishiyo",
+   "jisha"
+  ],
+  "kunci": 1,
+  "pembahasan": "Ini bunyi gabungan (youon). Huruf ゃ, ゅ, ょ berukuran kecil melebur dengan huruf sebelumnya menjadi satu ketukan, bukan dibaca sebagai dua suku kata terpisah."
+ },
+ {
+  "no": 18,
+  "seksi": "Hiragana",
+  "soal": "Manakah tulisan hiragana yang tepat?\ndensha",
+  "opsi": [
+   "でんしや",
+   "でんしゅ",
+   "でんしょ",
+   "でんしゃ"
+  ],
+  "kunci": 3,
+  "pembahasan": "Bunyi gabungan (youon) ditulis dengan huruf kecil di belakang huruf berbunyi i. Perhatikan dua hal: ukuran hurufnya harus kecil, dan vokalnya harus cocok (a, u, atau o)."
+ },
+ {
+  "no": 19,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca kata ini?\nひゃく",
+  "opsi": [
+   "hyaku",
+   "hiyaku",
+   "hyoku",
+   "byaku"
+  ],
+  "kunci": 0,
+  "pembahasan": "Ini bunyi gabungan (youon). Huruf kecil melebur menjadi satu ketukan dengan huruf di depannya. Periksa juga apakah huruf pertama memakai dakuten atau tidak."
+ },
+ {
+  "no": 20,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca kata ini?\nざっし",
+  "opsi": [
+   "zatsushi",
+   "zasshi",
+   "zashi",
+   "sasshi"
+  ],
+  "kunci": 1,
+  "pembahasan": "Huruf っ kecil (sokuon) tidak dibaca seperti つ biasa. Tandanya adalah jeda satu ketukan, yang dalam romaji ditulis dengan menggandakan konsonan sesudahnya. Periksa juga dakuten di awal kata."
+ },
+ {
+  "no": 21,
+  "seksi": "Hiragana",
+  "soal": "Manakah tulisan hiragana yang tepat?\ngakkou",
+  "opsi": [
+   "がっこ",
+   "がっこう",
+   "がこう",
+   "がつこう"
+  ],
+  "kunci": 1,
+  "pembahasan": "Ada dua hal yang diuji: konsonan ganda ditulis dengan っ berukuran kecil, dan vokal panjang memerlukan satu huruf vokal tambahan. Hitung ketukannya, seharusnya ada empat."
+ },
+ {
+  "no": 22,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca kata ini?\nいっぷん",
+  "opsi": [
+   "itsupun",
+   "ibbun",
+   "ipun",
+   "ippun"
+  ],
+  "kunci": 3,
+  "pembahasan": "Huruf っ kecil (sokuon) memberi jeda satu ketukan dan menggandakan konsonan sesudahnya. Lingkaran kecil pada huruf berikutnya juga menentukan bunyi konsonan itu."
+ },
+ {
+  "no": 23,
+  "seksi": "Hiragana",
+  "soal": "Manakah tulisan hiragana yang tepat?\nohayō (o panjang)",
+  "opsi": [
+   "おはよう",
+   "おはゆう",
+   "おはよ",
+   "おはよお"
+  ],
+  "kunci": 0,
+  "pembahasan": "Vokal panjang (chouon) memakai satu ketukan tambahan. Untuk bunyi o panjang, huruf tambahannya umumnya bukan お. Kata ini adalah salam pagi, jadi hafalkan ejaannya secara utuh."
+ },
+ {
+  "no": 24,
+  "seksi": "Hiragana",
+  "soal": "Bagaimana cara membaca kata ini?\nせんせい",
+  "opsi": [
+   "sensē (e panjang)",
+   "senshē (e panjang)",
+   "senzē (e panjang)",
+   "sense (e pendek)"
+  ],
+  "kunci": 0,
+  "pembahasan": "Bila huruf い mengikuti huruf berbunyi e, keduanya umumnya diucapkan menyambung sebagai vokal panjang (chouon). Periksa juga ada tidaknya dakuten dan huruf kecil."
+ },
+ {
+  "no": 25,
+  "seksi": "Hiragana",
+  "soal": "Manakah kata yang mengandung vokal panjang (chouon)?",
+  "opsi": [
+   "いす",
+   "つくえ",
+   "ひこうき",
+   "かばん"
+  ],
+  "kunci": 2,
+  "pembahasan": "Vokal panjang ditandai huruf vokal tambahan yang hanya meneruskan bunyi sebelumnya, misalnya お atau こ yang diikuti う. Ucapkan tiap kata sambil mengetuk, lalu cari bunyi yang ditahan dua ketukan."
+ },
+ {
+  "no": 26,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat perkenalan ini.\nわたし（　）がくせいです。",
+  "opsi": [
+   "は",
+   "で",
+   "を",
+   "へ"
+  ],
+  "kunci": 0,
+  "pembahasan": "Pola perkenalan Bab 1 adalah “topik + partikel + keterangan + です”. Yang dibutuhkan adalah partikel penanda topik, yaitu hal yang sedang dibicarakan. Cara bacanya berbeda dari cara tulisnya."
+ },
+ {
+  "no": 27,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat kedua.\nさとうさんは かいしゃいんです。\nたなかさん（　）かいしゃいんです。",
+  "opsi": [
+   "で",
+   "も",
+   "へ",
+   "を"
+  ],
+  "kunci": 1,
+  "pembahasan": "Keterangan orang kedua sama dengan orang pertama. Bahasa Jepang punya partikel bermakna “juga” yang menggantikan partikel topik pada kalimat seperti ini."
+ },
+ {
+  "no": 28,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat ini.\nこれは わたし（　）かさです。",
+  "opsi": [
+   "を",
+   "は",
+   "の",
+   "へ"
+  ],
+  "kunci": 2,
+  "pembahasan": "Dua kata benda dihubungkan dengan satu partikel yang menyatakan kepemilikan. Urutannya “pemilik + partikel + benda”, terbalik dari urutan bahasa Indonesia."
+ },
+ {
+  "no": 29,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi percakapan ini.\n「あの ひとは せんせいです（　）。」\n「はい、せんせいです。」",
+  "opsi": [
+   "も",
+   "へ",
+   "か",
+   "を"
+  ],
+  "kunci": 2,
+  "pembahasan": "Kalimat pertama dijawab dengan はい, jadi kalimat itu pertanyaan. Dalam bahasa Jepang urutan kata tidak berubah saat bertanya, cukup menambahkan partikel tanya di akhir kalimat."
+ },
+ {
+  "no": 30,
+  "seksi": "Bunpou",
+  "soal": "Tanaka memegang sebuah benda. Kamu berdiri agak jauh dan bertanya kepada Tanaka tentang benda itu.\n（　）は なんですか。",
+  "opsi": [
+   "それ",
+   "だれ",
+   "あれ",
+   "これ"
+  ],
+  "kunci": 0,
+  "pembahasan": "Kata tunjuk benda dibagi menurut wilayah: dekat pembicara, dekat lawan bicara, dan jauh dari keduanya. Tentukan dulu siapa pembicaranya, lalu benda itu berada di wilayah siapa."
+ },
+ {
+  "no": 31,
+  "seksi": "Bunpou",
+  "soal": "Kamu menunjuk sepeda yang jauh dari kamu maupun lawan bicaramu.\n（　）は わたしの じてんしゃです。",
+  "opsi": [
+   "あれ",
+   "これ",
+   "だれ",
+   "それ"
+  ],
+  "kunci": 0,
+  "pembahasan": "Kata tunjuk benda dibagi menurut wilayah: dekat pembicara, dekat lawan bicara, dan jauh dari keduanya. Pada soal ini kedua orang sama-sama jauh dari bendanya."
+ },
+ {
+  "no": 32,
+  "seksi": "Bunpou",
+  "soal": "Kamu sedang memegang sebuah buku.\n（　）ほんは わたしのです。",
+  "opsi": [
+   "だれ",
+   "ここ",
+   "これ",
+   "この"
+  ],
+  "kunci": 3,
+  "pembahasan": "Ada kata tunjuk yang berdiri sendiri sebagai kata benda, dan ada yang wajib langsung diikuti kata benda. Pada soal ini, setelah bagian kosong langsung ada ほん tanpa partikel."
+ },
+ {
+  "no": 33,
+  "seksi": "Bunpou",
+  "soal": "Kamu dan temanmu sedang berada di dalam kantin.\n（　）は しょくどうです。",
+  "opsi": [
+   "あそこ",
+   "そこ",
+   "ここ",
+   "どこ"
+  ],
+  "kunci": 2,
+  "pembahasan": "Kata tunjuk tempat mengikuti pembagian wilayah yang sama dengan kata tunjuk benda. Perhatikan bahwa pembicara sendiri berada di tempat yang sedang ditunjuk."
+ },
+ {
+  "no": 34,
+  "seksi": "Bunpou",
+  "soal": "Toilet berada jauh dari kamu maupun lawan bicaramu.\n「おてあらいは どこですか。」\n「（　）です。」",
+  "opsi": [
+   "どこ",
+   "ここ",
+   "そこ",
+   "あそこ"
+  ],
+  "kunci": 3,
+  "pembahasan": "Kata tunjuk tempat dibagi menjadi: tempat pembicara, tempat lawan bicara, dan tempat yang jauh dari keduanya. Kata tanya tidak dapat dipakai sebagai jawaban."
+ },
+ {
+  "no": 35,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi percakapan ini.\n「たなかさんは （　）ですか。」\n「きょうしつです。」",
+  "opsi": [
+   "だれ",
+   "いつ",
+   "どこ",
+   "なん"
+  ],
+  "kunci": 2,
+  "pembahasan": "Pilih kata tanya dengan melihat jenis jawabannya. Kata tanya untuk orang, benda, waktu, dan tempat berbeda-beda. Termasuk jenis apakah きょうしつ?"
+ },
+ {
+  "no": 36,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat ini.\nわたしは あした がっこう（　）いきます。",
+  "opsi": [
+   "の",
+   "へ",
+   "で",
+   "を"
+  ],
+  "kunci": 1,
+  "pembahasan": "Kata kerja perpindahan Bab 5 memerlukan partikel yang menandai arah atau tujuan gerak. Tulisan partikel ini berbeda dari pengucapannya, yaitu “e”."
+ },
+ {
+  "no": 37,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat ini.\nまいあさ ろくじ（　）おきます。",
+  "opsi": [
+   "の",
+   "に",
+   "を",
+   "へ"
+  ],
+  "kunci": 1,
+  "pembahasan": "Waktu yang disebut dengan angka, seperti jam, memerlukan partikel penanda titik waktu terjadinya kegiatan. Sebaliknya, kata seperti あした atau まいあさ tidak memerlukannya."
+ },
+ {
+  "no": 38,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat ini.\nでんしゃ（　）かいしゃへ いきます。",
+  "opsi": [
+   "で",
+   "に",
+   "を",
+   "へ"
+  ],
+  "kunci": 0,
+  "pembahasan": "Kendaraan di sini berperan sebagai alat atau cara bepergian. Gunakan partikel penanda sarana, bukan partikel penanda tujuan. Tujuannya sudah disebut pada bagian lain kalimat."
+ },
+ {
+  "no": 39,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat ini.\nまいばん にほんご（　）べんきょうします。",
+  "opsi": [
+   "か",
+   "を",
+   "へ",
+   "に"
+  ],
+  "kunci": 1,
+  "pembahasan": "Kata kerja pada kalimat ini memerlukan objek, yaitu hal yang dikenai kegiatan. Objek diberi partikel khusus yang hampir hanya dipakai untuk fungsi tata bahasa."
+ },
+ {
+  "no": 40,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat ini.\nあしたは やすみです。かいしゃへ （　）。",
+  "opsi": [
+   "いきませんでした",
+   "いきません",
+   "いきます",
+   "いきました"
+  ],
+  "kunci": 1,
+  "pembahasan": "Tentukan dua hal: waktu dan makna positif atau negatif. あした bukan masa lampau, dan やすみ memberi petunjuk apakah kegiatan itu dilakukan atau tidak."
+ },
+ {
+  "no": 41,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi kalimat ini.\nきのう じゅうじに （　）。",
+  "opsi": [
+   "ねます",
+   "ねるます",
+   "ねました",
+   "ねません"
+  ],
+  "kunci": 2,
+  "pembahasan": "きのう menunjukkan waktu yang sudah lewat, jadi akhiran kata kerjanya harus mengikuti bentuk lampau. Akhiran ini berubah menurut waktu, bukan menurut pelakunya."
+ },
+ {
+  "no": 42,
+  "seksi": "Bunpou",
+  "soal": "Lengkapi percakapan ini.\n「きのう はたらきましたか。」\n「いいえ、（　）。」",
+  "opsi": [
+   "はたらきます",
+   "はたらきませんでした",
+   "はたらきました",
+   "はたらきません"
+  ],
+  "kunci": 1,
+  "pembahasan": "Jawaban いいえ menuntut bentuk negatif, sedangkan きのう menuntut bentuk lampau. Akhiran yang dipilih harus memenuhi kedua syarat itu sekaligus."
+ },
+ {
+  "no": 43,
+  "seksi": "Bunpou",
+  "soal": "Bagaimana cara menyebut jam ini?\n9.30",
+  "opsi": [
+   "しちじはん",
+   "きゅうじはん",
+   "くじはん",
+   "くじさんぷん"
+  ],
+  "kunci": 2,
+  "pembahasan": "Jam 4, 7, dan 9 memiliki cara baca khusus yang perlu dihafal. Untuk “lewat setengah jam” ada satu kata khusus, sedangkan ふん dan ぷん dipakai untuk menyebut menit."
+ },
+ {
+  "no": 44,
+  "seksi": "Bunpou",
+  "soal": "Bagaimana cara membaca angka ini?\n600",
+  "opsi": [
+   "ろっびゃく",
+   "ろくひゃく",
+   "ろくびゃく",
+   "ろっぴゃく"
+  ],
+  "kunci": 3,
+  "pembahasan": "Pada kelipatan seratus, angka 300, 600, dan 800 mengalami perubahan bunyi. Perubahannya bisa terjadi pada akhir angka maupun pada awal ひゃく, jadi hafalkan ketiganya sebagai bentuk khusus."
+ },
+ {
+  "no": 45,
+  "seksi": "Bunpou",
+  "soal": "Bank buka pukul 9 dan tutup pukul 3. Lengkapi kalimatnya.\nぎんこうは くじ（　）さんじ（　）です。",
+  "opsi": [
+   "に … へ",
+   "も … を",
+   "まで … から",
+   "から … まで"
+  ],
+  "kunci": 3,
+  "pembahasan": "Rentang waktu memakai sepasang partikel: satu menandai titik awal, satu lagi menandai titik akhir. Masing-masing diletakkan tepat setelah waktu yang ditandainya, jadi urutannya penting."
+ }
+]
+</script>
+<script>
+'use strict';
+const SOAL = JSON.parse(document.getElementById('soal').textContent);
+const SEKSI = [...new Set(SOAL.map(s => s.seksi))];
+const DURASI = 45 * 60 * 1000, SKOR_MAKS = 250, KUNCI = 'cbt-bab-1-5';
+const KODE_DITOLAK = ['AKIRA-TEST-TEST'];
+const $ = id => document.getElementById(id);
+
+/* ---------- penyimpanan (tetap jalan bila localStorage diblokir) ---------- */
+const memori = {};
+function baca(k) {
+  try { const v = localStorage.getItem(KUNCI + k); if (v !== null) return JSON.parse(v); } catch (e) {}
+  return memori[k] ?? null;
+}
+function tulis(k, v) {
+  memori[k] = v;
+  try { v === null ? localStorage.removeItem(KUNCI + k) : localStorage.setItem(KUNCI + k, JSON.stringify(v)); } catch (e) {}
+}
+
+/* ---------- util ---------- */
+const aman = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const jp = t => aman(t).replace(/[\u3000-\u309f\uff08\uff09]+(?:[ …]+[\u3000-\u309f\uff08\uff09]+)*/g, '<span lang="ja">$&</span>');
+function tampil(id) {
+  for (const s of ['gerbang', 'awal', 'ujian', 'hasil']) $(s).hidden = s !== id;
+  scrollTo(0, 0);
+}
+function pecah(soal) {
+  const [perintah, ...teks] = soal.split('\n');
+  return `<p class="perintah">${jp(perintah)}</p>` + (teks.length ? `<p class="teks">${jp(teks.join('\n'))}</p>` : '');
+}
+
+/* ---------- gerbang kode ---------- */
+let kodeAktif = '';
+// Mengembalikan pesan galat, atau '' bila kode boleh dipakai.
+// Untuk Gate server: ganti isi fungsi ini dengan pemanggilan API (lihat README).
+function periksaKode(kode) {
+  if (!/^AKIRA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(kode)) return 'Format kode harus AKIRA-XXXX-XXXX.';
+  if (KODE_DITOLAK.includes(kode)) return 'Kode ini tidak berlaku.';
+  if ((baca(':kode') || []).includes(kode)) return 'Kode ini sudah pernah dipakai.';
+  return '';
+}
+$('kode').addEventListener('input', e => {
+  const el = e.target, v = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const rapi = [v.slice(0, 5), v.slice(5, 9), v.slice(9, 13)].filter(Boolean).join('-');
+  if (el.selectionStart === el.value.length) el.value = rapi; // jangan geser kursor saat menyunting di tengah
+  $('galatKode').textContent = '';
+});
+$('fKode').addEventListener('submit', e => {
+  e.preventDefault();
+  const kode = $('kode').value.trim().toUpperCase(), galat = periksaKode(kode);
+  $('galatKode').textContent = galat;
+  if (galat) return $('kode').focus();
+  kodeAktif = kode;
+  tampil('awal');
+  $('nama').focus({ preventScroll: true });
+});
+
+/* ---------- ujian ---------- */
+let st = null, detak = null; // st: {nama, jawab[], kini, batas, selesai}
+const simpan = () => tulis(':sesi', st);
+
+$('ringkas').innerHTML = SEKSI.map((s, i) =>
+  `<tr><td>Seksi ${i + 1}: ${s}</td><td>${SOAL.filter(q => q.seksi === s).length} soal</td></tr>`).join('') +
+  `<tr><td>Total</td><td>${SOAL.length} soal, 45 menit</td></tr>`;
+
+$('fMulai').addEventListener('submit', e => {
+  e.preventDefault();
+  const nama = $('nama').value.trim();
+  if (!nama) { $('galatNama').textContent = 'Isi nama peserta dulu.'; return $('nama').focus(); }
+  const galat = periksaKode(kodeAktif); // bisa saja sudah dipakai di tab lain
+  if (galat) { tampil('gerbang'); $('galatKode').textContent = galat; return; }
+  tulis(':kode', [...(baca(':kode') || []), kodeAktif]);
+  st = { nama, jawab: SOAL.map(() => null), kini: 0, batas: Date.now() + DURASI, selesai: false };
+  simpan();
+  mulai();
+});
+$('nama').addEventListener('input', () => { $('galatNama').textContent = ''; });
+
+function mulai() {
+  tampil('ujian');
+  gambarSoal();
+  clearInterval(detak);
+  detak = setInterval(hitungWaktu, 500);
+  hitungWaktu();
+}
+function hitungWaktu() {
+  const sisa = Math.max(0, Math.ceil((st.batas - Date.now()) / 1000));
+  $('waktu').textContent = String(Math.floor(sisa / 60)).padStart(2, '0') + ':' + String(sisa % 60).padStart(2, '0');
+  $('waktu').classList.toggle('mepet', sisa <= 300);
+  if (sisa === 0) kumpulkan();
+}
+function gambarSoal() {
+  const i = st.kini, q = SOAL[i], s = SEKSI.indexOf(q.seksi);
+  $('nomor').textContent = `Soal ${i + 1} dari ${SOAL.length}`;
+  $('lembar').className = 'kartu s' + s;
+  $('lembar').innerHTML = `<span class="label">Seksi ${s + 1}: ${q.seksi}</span>${pecah(q.soal)}
+    <fieldset aria-label="Pilihan jawaban">${q.opsi.map((o, k) =>
+      `<label class="opsi"><input type="radio" name="jawab" value="${k}" ${st.jawab[i] === k ? 'checked' : ''}><span>${jp(o)}</span></label>`).join('')}</fieldset>`;
+  $('mundur').disabled = i === 0;
+  $('lanjut').textContent = i === SOAL.length - 1 ? 'Selesai' : 'Berikutnya';
+  gambarPeta();
+}
+function gambarPeta() {
+  const isi = st.jawab.filter(j => j !== null).length;
+  $('terisi').textContent = `${isi} dari ${SOAL.length} terjawab`;
+  $('maju').style.width = isi / SOAL.length * 100 + '%';
+  $('peta').innerHTML = SEKSI.map((s, n) => `<div class="s${n}"><b class="redup">${s}</b><div class="peta">` +
+    SOAL.map((q, i) => q.seksi !== s ? '' :
+      `<button data-i="${i}" class="${st.jawab[i] !== null ? 'isi' : ''} ${i === st.kini ? 'kini' : ''}" ${i === st.kini ? 'aria-current="true"' : ''} aria-label="Soal ${i + 1}, ${st.jawab[i] !== null ? 'terjawab' : 'belum dijawab'}">${i + 1}</button>`).join('') +
+    '</div></div>').join('');
+}
+function ke(i) { st.kini = i; simpan(); gambarSoal(); scrollTo(0, 0); }
+
+$('lembar').addEventListener('change', e => { st.jawab[st.kini] = Number(e.target.value); simpan(); gambarPeta(); });
+$('peta').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ke(Number(b.dataset.i)); });
+$('mundur').addEventListener('click', () => ke(st.kini - 1));
+$('lanjut').addEventListener('click', () => st.kini === SOAL.length - 1 ? tanya() : ke(st.kini + 1));
+$('selesai').addEventListener('click', tanya);
+$('batal').addEventListener('click', () => $('tanya').close());
+$('ya').addEventListener('click', kumpulkan);
+function tanya() {
+  const kosong = st.jawab.filter(j => j === null).length;
+  $('tanyaIsi').textContent = kosong ? `Masih ada ${kosong} soal yang belum dijawab. Soal kosong dihitung salah.` : 'Semua soal sudah dijawab. Jawaban tidak bisa diubah setelah dikumpulkan.';
+  $('tanya').showModal();
+}
+function kumpulkan() {
+  clearInterval(detak);
+  if ($('tanya').open) $('tanya').close();
+  st.selesai = true;
+  simpan();
+  gambarHasil();
+}
+
+/* ---------- hasil ---------- */
+function levelDari(skor) {
+  if (skor >= 200) return ['A2.2', 'Penguasaan Bab 1–5 sangat baik.'];
+  if (skor >= 175) return ['A2.1', 'Penguasaan Bab 1–5 baik.'];
+  if (skor >= 145) return ['A1', 'Dasar Bab 1–5 sudah terbentuk.'];
+  return ['Pra-A1', 'Ulangi materi Bab 1–5, lalu coba lagi.'];
+}
+function gambarHasil() {
+  const benar = SOAL.filter((q, i) => st.jawab[i] === q.kunci).length;
+  const skor = Math.round(benar / SOAL.length * SKOR_MAKS), [level, catatan] = levelDari(skor);
+  const salah = SOAL.map((q, i) => [q, i]).filter(([q, i]) => st.jawab[i] !== q.kunci);
+  $('hasil').innerHTML = `
+  <div class="kartu tumpuk">
+    <div><p class="redup">Laporan hasil latihan</p><h1>CBT Latihan Bab 1–5</h1></div>
+    <p>Nama peserta: <b>${aman(st.nama)}</b></p>
+    <div class="duo">
+      <div class="kotak">Total skor<b>${skor}<small> / ${SKOR_MAKS}</small></b></div>
+      <div class="kotak">Level<b>${level}</b></div>
+    </div>
+    <p>${catatan}</p>
+    <p class="redup">Level adalah perkiraan latihan dari skor soal Bab 1–5, bukan hasil resmi JFT-Basic.</p>
+  </div>
+  <div class="kartu"><h2 style="margin-bottom:14px">Persentase benar per seksi</h2>${SEKSI.map((s, n) => {
+    const qs = SOAL.map((q, i) => [q, i]).filter(([q]) => q.seksi === s);
+    const p = Math.round(qs.filter(([q, i]) => st.jawab[i] === q.kunci).length / qs.length * 100);
+    return `<div class="seksi s${n}"><div class="baris"><span>${s}</span><b>${p}%</b></div><div class="jalur"><i style="width:${p}%"></i></div></div>`;
+  }).join('')}</div>
+  <div class="kartu"><h2>Pembahasan soal yang salah</h2><p class="redup">${salah.length
+    ? `${salah.length} soal perlu diulang. Pembahasan berisi konsepnya saja, tanpa kunci jawaban.`
+    : 'Semua jawaban benar, jadi tidak ada yang perlu dibahas.'}</p></div>
+  ${salah.map(([q, i]) => `<article class="kartu salah s${SEKSI.indexOf(q.seksi)}">
+    <span class="label">Soal ${i + 1}: ${q.seksi}</span>${pecah(q.soal)}
+    <p class="redup">Jawabanmu: ${st.jawab[i] === null ? 'tidak dijawab' : jp(q.opsi[st.jawab[i]])}</p>
+    <p>${jp(q.pembahasan)}</p></article>`).join('')}
+  <p class="tanpaCetak" style="margin-top:20px"><button class="tbl utama penuh" id="ulang">Ujian lagi dengan kode baru</button></p>`;
+  $('ulang').addEventListener('click', () => { tulis(':sesi', null); location.reload(); });
+  tampil('hasil');
+}
+
+/* ---------- mulai / lanjutkan sesi ---------- */
+st = baca(':sesi');
+if (!st || !Array.isArray(st.jawab) || st.jawab.length !== SOAL.length) { st = null; tampil('gerbang'); }
+else if (st.selesai) gambarHasil();
+else mulai();
+</script>
+</body>
+</html>
